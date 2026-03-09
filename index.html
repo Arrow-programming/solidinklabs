@@ -1,0 +1,2229 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Solid Ink Lab — Precision 3D Printing. Custom prints, fast turnaround, exceptional quality.">
+        <title>Solid Ink Lab</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+        <!-- Reset & Variables -->
+        <style>
+            *, *::before, *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            :root {
+                --mint: #DDF4E7;
+                --green: #67C090;
+                --teal: #26667F;
+                --navy: #124170;
+                --white: #FAFCFB;
+                --dark: #0D1F2D;
+                --text: #1A3044;
+                --muted: #5A7A8A;
+                --border: rgba(38, 102, 127, 0.15);
+                --radius: 4px;
+                --nav-h: 72px;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                font-weight: 300;
+                color: var(--text);
+                background: var(--white);
+                overflow-x: hidden;
+            }
+
+            ::selection {
+                background: var(--green);
+                color: var(--white);
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+        </style>
+
+        <!-- Typography -->
+        <style>
+            h1, h2, h3, h4 {
+                font-family: 'Fraunces', serif;
+                line-height: 1.1;
+            }
+
+            h1 {
+                font-size: clamp(2.6rem, 7vw, 7rem);
+                font-weight: 900;
+            }
+
+            h2 {
+                font-size: clamp(1.9rem, 4vw, 3.2rem);
+                font-weight: 700;
+            }
+
+            h3 {
+                font-size: 1.4rem;
+                font-weight: 600;
+            }
+
+            p {
+                line-height: 1.7;
+                font-weight: 300;
+            }
+
+            .section-label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.72rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: var(--teal);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .section-label::before {
+                content: '';
+                display: inline-block;
+                width: 32px;
+                height: 1px;
+                background: var(--teal);
+                flex-shrink: 0;
+            }
+        </style>
+
+        <!-- Buttons -->
+        <style>
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 14px 28px;
+                border-radius: var(--radius);
+                font-family: 'DM Mono', monospace;
+                font-size: 0.82rem;
+                letter-spacing: 0.08em;
+                cursor: pointer;
+                border: none;
+                transition: all 0.25s ease;
+                white-space: nowrap;
+                text-align: center;
+            }
+
+            .btn-primary {
+                background: var(--navy);
+                color: var(--white);
+            }
+
+            .btn-primary:hover {
+                background: var(--teal);
+                transform: translateY(-2px);
+            }
+
+            .btn-outline {
+                background: transparent;
+                color: var(--navy);
+                border: 1.5px solid var(--navy);
+            }
+
+            .btn-outline:hover {
+                background: var(--navy);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
+
+            .btn-ghost {
+                background: transparent;
+                color: rgba(221, 244, 231, 0.85);
+                border: 1.5px solid rgba(221, 244, 231, 0.3);
+            }
+
+            .btn-ghost:hover {
+                background: rgba(221, 244, 231, 0.08);
+                color: var(--white);
+                border-color: rgba(221, 244, 231, 0.6);
+                transform: translateY(-2px);
+            }
+
+            .btn-light {
+                background: var(--mint);
+                color: var(--navy);
+            }
+
+            .btn-light:hover {
+                background: var(--green);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
+        </style>
+
+        <!-- Navigation -->
+        <style>
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: var(--nav-h);
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 40px;
+                transition: background 0.35s, box-shadow 0.35s;
+            }
+
+            nav.scrolled {
+                background: rgba(250, 252, 251, 0.94);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                box-shadow: 0 1px 0 var(--border);
+            }
+
+            .nav-logo {
+                font-family: 'Fraunces', serif;
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: var(--white);
+                letter-spacing: -0.02em;
+                transition: color 0.35s;
+                flex-shrink: 0;
+            }
+
+            nav.scrolled .nav-logo {
+                color: var(--navy);
+            }
+
+            .nav-links {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .nav-links li a {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                letter-spacing: 0.06em;
+                color: rgba(255, 255, 255, 0.82);
+                padding: 8px 14px;
+                border-radius: 30px;
+                transition: all 0.2s;
+                display: block;
+            }
+
+            nav.scrolled .nav-links li a {
+                color: var(--muted);
+            }
+
+            .nav-links li a:hover {
+                background: rgba(255, 255, 255, 0.12);
+                color: var(--white);
+            }
+
+            nav.scrolled .nav-links li a:hover {
+                background: var(--mint);
+                color: var(--navy);
+            }
+
+            .nav-links li a.nav-cta {
+                background: var(--green);
+                color: var(--white) !important;
+                padding: 8px 18px;
+            }
+
+            .nav-links li a.nav-cta:hover {
+                background: var(--teal);
+            }
+
+            #hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                padding: 8px;
+                z-index: 200;
+                background: none;
+                border: none;
+            }
+
+            #hamburger span {
+                display: block;
+                width: 24px;
+                height: 1.5px;
+                background: var(--white);
+                transition: all 0.3s;
+            }
+
+            nav.scrolled #hamburger span {
+                background: var(--navy);
+            }
+
+            #hamburger.open span:nth-child(1) {
+                transform: translateY(6.5px) rotate(45deg);
+            }
+
+            #hamburger.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #hamburger.open span:nth-child(3) {
+                transform: translateY(-6.5px) rotate(-45deg);
+            }
+
+            #mobile-menu {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: var(--dark);
+                z-index: 150;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            #mobile-menu.open {
+                display: flex;
+            }
+
+            #mobile-menu a {
+                font-family: 'Fraunces', serif;
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--white);
+                padding: 10px 30px;
+                transition: color 0.2s;
+            }
+
+            #mobile-menu a:hover {
+                color: var(--green);
+            }
+
+            #mobile-menu a.mobile-cta {
+                color: var(--green);
+                font-size: 1.5rem;
+                margin-top: 14px;
+            }
+
+            @media (max-width: 900px) {
+                nav {
+                    padding: 0 20px;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+
+                #hamburger {
+                    display: flex;
+                }
+            }
+        </style>
+
+        <!-- Shared Sections & Animations -->
+        <style>
+            section {
+                padding: 100px 40px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            section.full-bleed {
+                max-width: none;
+                padding: 0;
+            }
+
+            @media (max-width: 768px) {
+                section {
+                    padding: 70px 20px;
+                }
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(28px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(28px);
+                transition: opacity 0.65s ease, transform 0.65s ease;
+            }
+
+            .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .reveal-delay-1 { transition-delay: 0.10s; }
+            .reveal-delay-2 { transition-delay: 0.20s; }
+            .reveal-delay-3 { transition-delay: 0.30s; }
+            .reveal-delay-4 { transition-delay: 0.40s; }
+        </style>
+
+        <!-- Hero -->
+        <style>
+            #hero {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+                background: var(--dark);
+            }
+
+            .hero-bg {
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+
+            .hero-bg::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image:
+                    linear-gradient(rgba(103, 192, 144, 0.07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(103, 192, 144, 0.07) 1px, transparent 1px);
+                background-size: 60px 60px;
+            }
+
+            .hero-bg::after {
+                content: '';
+                position: absolute;
+                top: -20%;
+                right: -10%;
+                width: 70vw;
+                height: 80vh;
+                border-radius: 50%;
+                background: radial-gradient(ellipse at center, rgba(38, 102, 127, 0.45) 0%, transparent 70%);
+                filter: blur(60px);
+            }
+
+            .geo {
+                position: absolute;
+                border: 1px solid rgba(103, 192, 144, 0.25);
+                border-radius: 2px;
+                pointer-events: none;
+            }
+
+            .geo-1 {
+                width: 160px;
+                height: 160px;
+                top: 18%;
+                right: 15%;
+                transform: rotate(15deg);
+                animation: float1 8s ease-in-out infinite;
+            }
+
+            .geo-2 {
+                width: 80px;
+                height: 80px;
+                top: 60%;
+                right: 28%;
+                transform: rotate(-10deg);
+                animation: float2 6s ease-in-out infinite;
+                border-color: rgba(221, 244, 231, 0.2);
+            }
+
+            .geo-3 {
+                width: 240px;
+                height: 240px;
+                top: 30%;
+                right: 8%;
+                border-radius: 50%;
+                border-color: rgba(38, 102, 127, 0.3);
+                animation: float3 10s ease-in-out infinite;
+            }
+
+            @keyframes float1 {
+                0%, 100% { transform: rotate(15deg) translateY(0); }
+                50% { transform: rotate(15deg) translateY(-18px); }
+            }
+
+            @keyframes float2 {
+                0%, 100% { transform: rotate(-10deg) translateY(0); }
+                50% { transform: rotate(-10deg) translateY(12px); }
+            }
+
+            @keyframes float3 {
+                0%, 100% { transform: translateY(0) scale(1); }
+                50% { transform: translateY(-10px) scale(1.02); }
+            }
+
+            .scan-line {
+                position: absolute;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--green), transparent);
+                animation: scan 4s ease-in-out infinite;
+                opacity: 0.4;
+                pointer-events: none;
+            }
+
+            @keyframes scan {
+                0% { top: 0%; opacity: 0; }
+                10% { opacity: 0.4; }
+                90% { opacity: 0.4; }
+                100% { top: 100%; opacity: 0; }
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 1;
+                max-width: 1100px;
+                width: 100%;
+                margin: 0 auto;
+                padding: calc(var(--nav-h) + 60px) 40px 160px;
+            }
+
+            .hero-eyebrow {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.72rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: var(--green);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 28px;
+                animation: fadeUp 0.8s 0.2s both;
+            }
+
+            .hero-eyebrow::before {
+                content: '';
+                width: 40px;
+                height: 1px;
+                background: var(--green);
+                flex-shrink: 0;
+            }
+
+            .hero-title {
+                color: var(--white);
+                margin-bottom: 28px;
+                animation: fadeUp 0.8s 0.35s both;
+                max-width: 680px;
+            }
+
+            .hero-title em {
+                font-style: italic;
+                color: var(--green);
+            }
+
+            .hero-sub {
+                color: rgba(221, 244, 231, 0.6);
+                font-size: 1.05rem;
+                max-width: 440px;
+                margin-bottom: 44px;
+                animation: fadeUp 0.8s 0.5s both;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                animation: fadeUp 0.8s 0.65s both;
+            }
+
+            .hero-stat-bar {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 1;
+                display: flex;
+                border-top: 1px solid rgba(103, 192, 144, 0.1);
+                animation: fadeUp 0.8s 0.8s both;
+            }
+
+            .hero-stat {
+                flex: 1;
+                text-align: center;
+                padding: 22px 12px;
+                border-right: 1px solid rgba(103, 192, 144, 0.1);
+            }
+
+            .hero-stat:last-child {
+                border-right: none;
+            }
+
+            .hero-stat-num {
+                font-family: 'Fraunces', serif;
+                font-size: clamp(1.4rem, 3vw, 2rem);
+                font-weight: 900;
+                color: var(--white);
+                line-height: 1.1;
+            }
+
+            .hero-stat-label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.6rem;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: rgba(221, 244, 231, 0.42);
+                margin-top: 4px;
+            }
+
+            @media (max-width: 768px) {
+                .hero-content {
+                    padding: calc(var(--nav-h) + 36px) 20px 200px;
+                }
+
+                .hero-sub {
+                    font-size: 0.95rem;
+                    max-width: 100%;
+                }
+
+                .hero-actions {
+                    flex-direction: column;
+                    gap: 12px;
+                }
+
+                .hero-actions .btn {
+                    width: 100%;
+                    padding: 15px 20px;
+                    font-size: 0.8rem;
+                }
+
+                .hero-stat-bar {
+                    flex-wrap: wrap;
+                }
+
+                .hero-stat {
+                    flex: 1 1 50%;
+                    border-bottom: 1px solid rgba(103, 192, 144, 0.1);
+                }
+
+                .hero-stat:nth-child(even) {
+                    border-right: none;
+                }
+
+                .hero-stat:nth-last-child(-n+2) {
+                    border-bottom: none;
+                }
+
+                .geo {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 400px) {
+                .hero-title {
+                    font-size: clamp(2.2rem, 11vw, 3rem);
+                }
+            }
+        </style>
+
+        <!-- About Strip -->
+        <style>
+            #about-strip {
+                background: var(--mint);
+            }
+
+            .about-strip-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 90px 40px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+                align-items: center;
+            }
+
+            .about-strip-text h2 {
+                color: var(--navy);
+            }
+
+            .about-strip-text p {
+                color: var(--teal);
+                font-size: 1.05rem;
+                margin-top: 18px;
+            }
+
+            .about-strip-features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .feature-tile {
+                background: var(--white);
+                border-radius: var(--radius);
+                padding: 24px;
+                border: 1px solid rgba(38, 102, 127, 0.1);
+                transition: transform 0.25s, box-shadow 0.25s;
+            }
+
+            .feature-tile:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 36px rgba(18, 65, 112, 0.1);
+            }
+
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+                background: var(--mint);
+                border-radius: var(--radius);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 12px;
+                color: var(--teal);
+            }
+
+            .feature-tile h4 {
+                font-family: 'Fraunces', serif;
+                font-size: 1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+            }
+
+            .feature-tile p {
+                font-size: 0.82rem;
+                color: var(--muted);
+                line-height: 1.5;
+            }
+
+            @media (max-width: 860px) {
+                .about-strip-inner {
+                    grid-template-columns: 1fr;
+                    gap: 44px;
+                    padding: 70px 20px;
+                }
+            }
+
+            @media (max-width: 420px) {
+                .about-strip-features {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Services -->
+        <style>
+            .services-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                margin-bottom: 48px;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2px;
+                background: var(--border);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+            }
+
+            .service-card {
+                background: var(--white);
+                padding: 48px 36px;
+                position: relative;
+                overflow: hidden;
+                transition: background 0.3s;
+            }
+
+            .service-card::before {
+                content: attr(data-num);
+                position: absolute;
+                top: 16px;
+                right: 20px;
+                font-family: 'Fraunces', serif;
+                font-size: 3.5rem;
+                font-weight: 900;
+                color: var(--mint);
+                line-height: 1;
+                transition: color 0.3s;
+                pointer-events: none;
+            }
+
+            .service-card:hover {
+                background: var(--navy);
+            }
+
+            .service-card:hover::before {
+                color: rgba(103, 192, 144, 0.12);
+            }
+
+            .service-card:hover h3,
+            .service-card:hover p {
+                color: var(--white);
+            }
+
+            .service-card:hover .service-tag {
+                color: var(--green);
+            }
+
+            .service-icon {
+                width: 48px;
+                height: 48px;
+                background: var(--mint);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 24px;
+                color: var(--teal);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            .service-card:hover .service-icon {
+                background: rgba(103, 192, 144, 0.2);
+                color: var(--green);
+            }
+
+            .service-card h3 {
+                color: var(--navy);
+                margin-bottom: 12px;
+                transition: color 0.3s;
+            }
+
+            .service-card p {
+                font-size: 0.92rem;
+                color: var(--muted);
+                margin-bottom: 24px;
+                transition: color 0.3s;
+            }
+
+            .service-tag {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.68rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--teal);
+                transition: color 0.3s;
+            }
+
+            @media (max-width: 860px) {
+                .services-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .services-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .service-card {
+                    padding: 32px 24px;
+                }
+            }
+        </style>
+
+        <!-- Process -->
+        <style>
+            #process {
+                background: var(--navy);
+            }
+
+            .process-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 100px 40px;
+            }
+
+            .process-inner .section-label {
+                color: var(--green);
+            }
+
+            .process-inner .section-label::before {
+                background: var(--green);
+            }
+
+            .process-inner h2 {
+                color: var(--white);
+                margin-bottom: 64px;
+            }
+
+            .process-steps {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                position: relative;
+            }
+
+            .process-steps::before {
+                content: '';
+                position: absolute;
+                top: 27px;
+                left: 12%;
+                right: 12%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--teal), var(--green), var(--teal), transparent);
+                pointer-events: none;
+            }
+
+            .process-step {
+                padding: 0 16px;
+                text-align: center;
+            }
+
+            .step-dot {
+                width: 54px;
+                height: 54px;
+                border-radius: 50%;
+                background: var(--teal);
+                border: 2px solid var(--green);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 28px;
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                color: var(--green);
+                position: relative;
+                z-index: 1;
+                transition: background 0.3s, color 0.3s;
+            }
+
+            .process-step:hover .step-dot {
+                background: var(--green);
+                color: var(--white);
+            }
+
+            .process-step h4 {
+                font-family: 'Fraunces', serif;
+                color: var(--white);
+                margin-bottom: 8px;
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.82rem;
+                color: rgba(221, 244, 231, 0.5);
+            }
+
+            @media (max-width: 768px) {
+                .process-inner {
+                    padding: 70px 20px;
+                }
+
+                .process-steps {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 44px;
+                }
+
+                .process-steps::before {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 400px) {
+                .process-steps {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Materials -->
+        <style>
+            .materials-header {
+                margin-bottom: 40px;
+            }
+
+            .materials-header p {
+                color: var(--muted);
+                margin-top: 10px;
+                max-width: 540px;
+                font-size: 0.95rem;
+            }
+
+            .materials-list {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 12px;
+            }
+
+            .material-chip {
+                border: 1px solid var(--border);
+                border-radius: 2px;
+                padding: 20px 16px;
+                text-align: center;
+                transition: border-color 0.25s, background 0.25s;
+                cursor: default;
+            }
+
+            .material-chip:hover {
+                border-color: var(--teal);
+                background: var(--mint);
+            }
+
+            .material-abbr {
+                font-family: 'Fraunces', serif;
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--navy);
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            .material-name {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.6rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--muted);
+            }
+
+            @media (max-width: 860px) {
+                .materials-list {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+
+            @media (max-width: 480px) {
+                .materials-list {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        </style>
+
+        <!-- Shop -->
+        <style>
+            .shop-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                margin-bottom: 40px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .shop-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .product-card {
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+                transition: box-shadow 0.25s, transform 0.25s;
+                background: var(--white);
+            }
+
+            .product-card:hover {
+                box-shadow: 0 16px 48px rgba(18, 65, 112, 0.1);
+                transform: translateY(-4px);
+            }
+
+            .product-img {
+                height: 190px;
+                background: var(--mint);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .product-img .placeholder-icon {
+                font-size: 3.2rem;
+                color: var(--teal);
+                opacity: 0.45;
+            }
+
+            .product-badge {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                font-family: 'DM Mono', monospace;
+                font-size: 0.6rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                background: var(--teal);
+                color: var(--white);
+                padding: 4px 10px;
+                border-radius: 2px;
+            }
+
+            .product-badge.new {
+                background: var(--green);
+            }
+
+            .product-info {
+                padding: 18px;
+            }
+
+            .product-info h4 {
+                font-family: 'Fraunces', serif;
+                font-size: 1rem;
+                color: var(--navy);
+                margin-bottom: 4px;
+            }
+
+            .product-category {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.62rem;
+                color: var(--muted);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 14px;
+            }
+
+            .product-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .product-price {
+                font-family: 'Fraunces', serif;
+                font-size: 1.15rem;
+                font-weight: 700;
+                color: var(--navy);
+            }
+
+            .add-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: var(--mint);
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: var(--teal);
+                transition: background 0.2s, color 0.2s, transform 0.15s;
+            }
+
+            .add-btn:hover {
+                background: var(--navy);
+                color: var(--white);
+                transform: scale(1.1);
+            }
+
+            @media (max-width: 860px) {
+                .shop-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 480px) {
+                .shop-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Reviews -->
+        <style>
+            #reviews {
+                background: var(--dark);
+            }
+
+            .reviews-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 100px 40px;
+            }
+
+            .reviews-inner .section-label {
+                color: var(--green);
+            }
+
+            .reviews-inner .section-label::before {
+                background: var(--green);
+            }
+
+            .reviews-inner h2 {
+                color: var(--white);
+                margin-bottom: 56px;
+            }
+
+            .reviews-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .review-card {
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(103, 192, 144, 0.12);
+                border-radius: var(--radius);
+                padding: 32px;
+                transition: border-color 0.3s, background 0.3s;
+            }
+
+            .review-card:hover {
+                border-color: rgba(103, 192, 144, 0.3);
+                background: rgba(255, 255, 255, 0.07);
+            }
+
+            .review-quote-mark {
+                font-family: 'Fraunces', serif;
+                font-size: 4rem;
+                color: var(--green);
+                opacity: 0.4;
+                line-height: 1;
+                margin-bottom: 4px;
+            }
+
+            .review-text {
+                color: rgba(221, 244, 231, 0.72);
+                font-size: 0.92rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+            }
+
+            .review-stars {
+                display: flex;
+                gap: 3px;
+                margin-bottom: 16px;
+            }
+
+            .star {
+                color: var(--green);
+                font-size: 0.9rem;
+            }
+
+            .review-author {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .review-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: var(--teal);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                color: var(--white);
+                font-size: 0.9rem;
+                flex-shrink: 0;
+            }
+
+            .review-name {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                color: var(--white);
+            }
+
+            .review-role {
+                font-size: 0.72rem;
+                color: var(--muted);
+                margin-top: 2px;
+            }
+
+            @media (max-width: 860px) {
+                .reviews-inner {
+                    padding: 70px 20px;
+                }
+
+                .reviews-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .reviews-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- CTA Band -->
+        <style>
+            #cta-band {
+                background: var(--green);
+            }
+
+            .cta-band-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 80px 40px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 36px;
+                flex-wrap: wrap;
+            }
+
+            .cta-band-inner h2 {
+                color: var(--white);
+            }
+
+            .cta-band-inner p {
+                color: rgba(255, 255, 255, 0.8);
+                margin-top: 10px;
+                max-width: 480px;
+            }
+
+            @media (max-width: 768px) {
+                .cta-band-inner {
+                    padding: 60px 20px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .cta-band-inner .btn {
+                    width: 100%;
+                }
+            }
+        </style>
+
+        <!-- Contact -->
+        <style>
+            .contact-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+                align-items: start;
+            }
+
+            .contact-info h2 {
+                color: var(--navy);
+                margin-bottom: 16px;
+            }
+
+            .contact-info > p {
+                color: var(--muted);
+                margin-bottom: 36px;
+            }
+
+            .contact-detail {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin-bottom: 20px;
+            }
+
+            .contact-detail-icon {
+                width: 36px;
+                height: 36px;
+                background: var(--mint);
+                border-radius: var(--radius);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                color: var(--teal);
+            }
+
+            .contact-detail-label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.62rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+            }
+
+            .contact-detail-text {
+                font-size: 0.9rem;
+                color: var(--text);
+                margin-top: 2px;
+            }
+
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .form-group label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.66rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--teal);
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 12px 14px;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.9rem;
+                color: var(--text);
+                background: var(--white);
+                outline: none;
+                transition: border-color 0.2s;
+                width: 100%;
+            }
+
+            .form-group input:focus,
+            .form-group textarea:focus,
+            .form-group select:focus {
+                border-color: var(--teal);
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 100px;
+            }
+
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            @media (max-width: 860px) {
+                .contact-grid {
+                    grid-template-columns: 1fr;
+                    gap: 48px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .form-row {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Footer -->
+        <style>
+            footer {
+                background: var(--dark);
+                padding: 64px 40px 32px;
+            }
+
+            .footer-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .footer-top {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 40px;
+                padding-bottom: 48px;
+                border-bottom: 1px solid rgba(103, 192, 144, 0.1);
+                margin-bottom: 28px;
+            }
+
+            .footer-brand-name {
+                font-family: 'Fraunces', serif;
+                font-size: 1.4rem;
+                font-weight: 900;
+                color: var(--white);
+                margin-bottom: 12px;
+            }
+
+            .footer-brand-desc {
+                font-size: 0.85rem;
+                color: rgba(221, 244, 231, 0.38);
+                line-height: 1.6;
+                max-width: 260px;
+            }
+
+            .footer-col h5 {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.68rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--green);
+                margin-bottom: 16px;
+            }
+
+            .footer-col ul {
+                list-style: none;
+            }
+
+            .footer-col ul li {
+                margin-bottom: 10px;
+            }
+
+            .footer-col ul li a {
+                font-size: 0.85rem;
+                color: rgba(221, 244, 231, 0.45);
+                transition: color 0.2s;
+            }
+
+            .footer-col ul li a:hover {
+                color: var(--white);
+            }
+
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .footer-copy {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.66rem;
+                color: rgba(221, 244, 231, 0.28);
+                letter-spacing: 0.06em;
+            }
+
+            @media (max-width: 860px) {
+                footer {
+                    padding: 56px 20px 28px;
+                }
+
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 32px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .footer-top {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+
+        <!-- Utilities -->
+        <style>
+            #toast {
+                position: fixed;
+                bottom: 28px;
+                right: 28px;
+                background: var(--navy);
+                color: var(--white);
+                padding: 13px 22px;
+                border-radius: var(--radius);
+                font-family: 'DM Mono', monospace;
+                font-size: 0.76rem;
+                border-left: 3px solid var(--green);
+                opacity: 0;
+                transform: translateY(14px);
+                transition: all 0.3s ease;
+                z-index: 999;
+                pointer-events: none;
+                max-width: calc(100vw - 56px);
+            }
+
+            #toast.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            #scroll-top {
+                position: fixed;
+                bottom: 28px;
+                left: 28px;
+                width: 44px;
+                height: 44px;
+                background: var(--teal);
+                color: var(--white);
+                border-radius: var(--radius);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0;
+                transform: translateY(10px);
+                transition: all 0.3s;
+                z-index: 50;
+                border: none;
+            }
+
+            #scroll-top.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            #scroll-top:hover {
+                background: var(--navy);
+            }
+        </style>
+    </head>
+    <body>
+
+        <nav id="navbar">
+            <a href="#hero" class="nav-logo">Solid Ink Lab</a>
+            <ul class="nav-links">
+                <li><a href="#about-strip">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+            </ul>
+            <button id="hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+
+        <div id="mobile-menu">
+            <a href="#about-strip" onclick="closeMobile()">About</a>
+            <a href="#services" onclick="closeMobile()">Services</a>
+            <a href="#shop" onclick="closeMobile()">Shop</a>
+            <a href="#reviews" onclick="closeMobile()">Reviews</a>
+            <a href="#contact" onclick="closeMobile()">Contact</a>
+            <a href="#contact" onclick="closeMobile()" class="mobile-cta">Get a Quote →</a>
+        </div>
+
+        <section id="hero" class="full-bleed">
+            <div class="hero-bg">
+                <div class="geo geo-1"></div>
+                <div class="geo geo-2"></div>
+                <div class="geo geo-3"></div>
+                <div class="scan-line"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-eyebrow">Precision 3D Printing Studio</div>
+                <h1 class="hero-title">
+                    Layer by<br>
+                    <em>layer,</em><br>
+                    perfectly made.
+                </h1>
+                <p class="hero-sub">
+                    Custom 3D printing for prototypes, products, and everything in between.
+                    Fast turnaround. Exceptional quality.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">
+                        Start a Project
+                        <span class="material-icons" style="font-size: 1rem;">arrow_forward</span>
+                    </a>
+                    <a href="#shop" class="btn btn-ghost">Browse Shop</a>
+                </div>
+            </div>
+            <div class="hero-stat-bar">
+                <div class="hero-stat">
+                    <div class="hero-stat-num"><span class="count-up" data-target="500">0</span>+</div>
+                    <div class="hero-stat-label">Prints Completed</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num"><span class="count-up" data-target="12">0</span></div>
+                    <div class="hero-stat-label">Materials Available</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num"><span class="count-up" data-target="48">0</span>hr</div>
+                    <div class="hero-stat-label">Avg. Turnaround</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num"><span class="count-up" data-target="98">0</span>%</div>
+                    <div class="hero-stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-strip" class="full-bleed">
+            <div class="about-strip-inner">
+                <div class="about-strip-text">
+                    <div class="section-label reveal">About Us</div>
+                    <h2 class="reveal reveal-delay-1">Built for makers.<br>Crafted for results.</h2>
+                    <p class="reveal reveal-delay-2">
+                        We're a small, precision-focused 3D printing studio. Whether you need one prototype
+                        or a small production run, we bring the same care and craft to every layer.
+                    </p>
+                    <a href="#services" class="btn btn-outline reveal reveal-delay-3" style="margin-top: 28px;">
+                        See Our Services
+                    </a>
+                </div>
+                <div class="about-strip-features">
+                    <div class="feature-tile reveal reveal-delay-1">
+                        <div class="feature-icon">
+                            <span class="material-icons" style="font-size: 1.1rem;">precision_manufacturing</span>
+                        </div>
+                        <h4>High Precision</h4>
+                        <p>Layer resolution as fine as 0.05mm for exquisite detail.</p>
+                    </div>
+                    <div class="feature-tile reveal reveal-delay-2">
+                        <div class="feature-icon">
+                            <span class="material-icons" style="font-size: 1.1rem;">speed</span>
+                        </div>
+                        <h4>Fast Turnaround</h4>
+                        <p>Most orders shipped within 24–48 hours of approval.</p>
+                    </div>
+                    <div class="feature-tile reveal reveal-delay-3">
+                        <div class="feature-icon">
+                            <span class="material-icons" style="font-size: 1.1rem;">palette</span>
+                        </div>
+                        <h4>Many Materials</h4>
+                        <p>PLA, ABS, PETG, Resin, TPU and more — we stock it all.</p>
+                    </div>
+                    <div class="feature-tile reveal reveal-delay-4">
+                        <div class="feature-icon">
+                            <span class="material-icons" style="font-size: 1.1rem;">support_agent</span>
+                        </div>
+                        <h4>Personal Support</h4>
+                        <p>Real humans reviewing every file before we start printing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="services-header">
+                <div>
+                    <div class="section-label reveal">Services</div>
+                    <h2 class="reveal reveal-delay-1">What we can<br>make for you.</h2>
+                </div>
+                <a href="#contact" class="btn btn-outline reveal reveal-delay-2">Request Custom Quote</a>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal" data-num="01">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">science</span>
+                    </div>
+                    <h3>Rapid Prototyping</h3>
+                    <p>From CAD file to physical prototype in as little as 24 hours. Validate your ideas before committing to production tooling.</p>
+                    <span class="service-tag">FDM · Resin</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1" data-num="02">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">inventory_2</span>
+                    </div>
+                    <h3>Small Batch Production</h3>
+                    <p>Need 5 to 500 units? We handle small-run manufacturing so you can bring products to market without the overhead.</p>
+                    <span class="service-tag">FDM · Multi-material</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2" data-num="03">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">architecture</span>
+                    </div>
+                    <h3>Custom Design & Modeling</h3>
+                    <p>Don't have a CAD file? Our team can design from sketches, photos, or just a description. We handle everything.</p>
+                    <span class="service-tag">Design + Print</span>
+                </div>
+                <div class="service-card reveal" data-num="04">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">brush</span>
+                    </div>
+                    <h3>Post-Processing & Finishing</h3>
+                    <p>Sanding, priming, painting, and clear-coating. We turn raw prints into polished, display-ready pieces.</p>
+                    <span class="service-tag">Finishing · Painting</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1" data-num="05">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">build</span>
+                    </div>
+                    <h3>Functional Parts</h3>
+                    <p>Replacement brackets, mechanical components, jigs, fixtures — if it needs to work, we print it to spec.</p>
+                    <span class="service-tag">Engineering-grade</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2" data-num="06">
+                    <div class="service-icon">
+                        <span class="material-icons" style="font-size: 1.1rem;">card_giftcard</span>
+                    </div>
+                    <h3>Custom Gifts & Art</h3>
+                    <p>Personalized figurines, sculptures, nameplates, and decor pieces. Perfect for gifts, events, or resale.</p>
+                    <span class="service-tag">Resin · FDM</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="full-bleed">
+            <div class="process-inner">
+                <div class="section-label reveal">How It Works</div>
+                <h2 class="reveal reveal-delay-1">Simple process,<br>exceptional results.</h2>
+                <div class="process-steps">
+                    <div class="process-step reveal">
+                        <div class="step-dot">01</div>
+                        <h4>Upload Your File</h4>
+                        <p>Send us your STL, OBJ, or CAD file. No file? We can design one from scratch.</p>
+                    </div>
+                    <div class="process-step reveal reveal-delay-1">
+                        <div class="step-dot">02</div>
+                        <h4>We Review & Quote</h4>
+                        <p>Our team checks the file and sends you a clear, itemized quote within hours.</p>
+                    </div>
+                    <div class="process-step reveal reveal-delay-2">
+                        <div class="step-dot">03</div>
+                        <h4>We Print</h4>
+                        <p>Once approved, we start printing. You get updates every step of the way.</p>
+                    </div>
+                    <div class="process-step reveal reveal-delay-3">
+                        <div class="step-dot">04</div>
+                        <h4>You Receive It</h4>
+                        <p>Shipped carefully, or available for local pickup. Packaged to arrive safely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="materials">
+            <div class="materials-header">
+                <div class="section-label reveal">Materials</div>
+                <h2 class="reveal reveal-delay-1">We stock the best.</h2>
+                <p class="reveal reveal-delay-2">
+                    Don't see what you need? Just ask — we source specialty filaments and resins on request.
+                </p>
+            </div>
+            <div class="materials-list">
+                <div class="material-chip reveal">
+                    <span class="material-abbr">PLA</span>
+                    <span class="material-name">Polylactic Acid</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-1">
+                    <span class="material-abbr">ABS</span>
+                    <span class="material-name">Acrylonitrile Butadiene</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-2">
+                    <span class="material-abbr">PETG</span>
+                    <span class="material-name">Polyethylene Terephthalate</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-3">
+                    <span class="material-abbr">TPU</span>
+                    <span class="material-name">Thermoplastic Urethane</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-4">
+                    <span class="material-abbr">ASA</span>
+                    <span class="material-name">Acrylonitrile Styrene</span>
+                </div>
+                <div class="material-chip reveal">
+                    <span class="material-abbr">RESIN</span>
+                    <span class="material-name">Standard & Tough</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-1">
+                    <span class="material-abbr">CF</span>
+                    <span class="material-name">Carbon Fibre Filled</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-2">
+                    <span class="material-abbr">NYLON</span>
+                    <span class="material-name">PA-6 / PA-12</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-3">
+                    <span class="material-abbr">PVB</span>
+                    <span class="material-name">Polyvinyl Butyral</span>
+                </div>
+                <div class="material-chip reveal reveal-delay-4">
+                    <span class="material-abbr">WOOD</span>
+                    <span class="material-name">Wood-fill PLA</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop">
+            <div class="shop-header">
+                <div>
+                    <div class="section-label reveal">Shop</div>
+                    <h2 class="reveal reveal-delay-1">Ready-to-ship prints.</h2>
+                </div>
+                <a href="#" class="btn btn-outline reveal reveal-delay-2">View All Products</a>
+            </div>
+            <div class="shop-grid">
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <span class="material-icons placeholder-icon">view_in_ar</span>
+                        <span class="product-badge new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Home Decor</div>
+                        <h4>Geometric Vase No. 4</h4>
+                        <div class="product-footer">
+                            <span class="product-price">$24.00</span>
+                            <button class="add-btn" onclick="addToCart('Geometric Vase No. 4')" aria-label="Add to cart">
+                                <span class="material-icons" style="font-size: 1.1rem;">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal-delay-1">
+                    <div class="product-img" style="background: rgba(38, 102, 127, 0.08);">
+                        <span class="material-icons placeholder-icon">settings</span>
+                        <span class="product-badge">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Functional</div>
+                        <h4>Cable Management Clips</h4>
+                        <div class="product-footer">
+                            <span class="product-price">$9.00</span>
+                            <button class="add-btn" onclick="addToCart('Cable Management Clips')" aria-label="Add to cart">
+                                <span class="material-icons" style="font-size: 1.1rem;">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal-delay-2">
+                    <div class="product-img" style="background: rgba(18, 65, 112, 0.06);">
+                        <span class="material-icons placeholder-icon">phone_iphone</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Desk Accessories</div>
+                        <h4>Modular Phone Stand</h4>
+                        <div class="product-footer">
+                            <span class="product-price">$16.00</span>
+                            <button class="add-btn" onclick="addToCart('Modular Phone Stand')" aria-label="Add to cart">
+                                <span class="material-icons" style="font-size: 1.1rem;">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal reveal-delay-3">
+                    <div class="product-img" style="background: rgba(103, 192, 144, 0.1);">
+                        <span class="material-icons placeholder-icon">park</span>
+                        <span class="product-badge new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Garden</div>
+                        <h4>Planter Insert Set (3pk)</h4>
+                        <div class="product-footer">
+                            <span class="product-price">$18.00</span>
+                            <button class="add-btn" onclick="addToCart('Planter Insert Set')" aria-label="Add to cart">
+                                <span class="material-icons" style="font-size: 1.1rem;">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="full-bleed">
+            <div class="reviews-inner">
+                <div class="section-label reveal">Reviews</div>
+                <h2 class="reveal reveal-delay-1">What our customers say.</h2>
+                <div class="reviews-grid">
+                    <div class="review-card reveal">
+                        <div class="review-quote-mark">"</div>
+                        <div class="review-stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="review-text">
+                            Absolutely incredible quality. The detail on my prototype was better than I expected,
+                            and it arrived in just two days. I'll be ordering again without question.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">JM</div>
+                            <div>
+                                <div class="review-name">James M.</div>
+                                <div class="review-role">Product Designer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card reveal reveal-delay-1">
+                        <div class="review-quote-mark">"</div>
+                        <div class="review-stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="review-text">
+                            Ordered a batch of 50 custom brackets for a client project. Every single one was
+                            perfect. Communication was great and the pricing was very fair.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar" style="background: var(--green);">SR</div>
+                            <div>
+                                <div class="review-name">Sarah R.</div>
+                                <div class="review-role">Mechanical Engineer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card reveal reveal-delay-2">
+                        <div class="review-quote-mark">"</div>
+                        <div class="review-stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="review-text">
+                            I had no CAD file, just a rough sketch. They modeled it, printed it, and finished it
+                            beautifully. It made the perfect gift. Cannot recommend them enough.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar" style="background: var(--navy);">KT</div>
+                            <div>
+                                <div class="review-name">Katie T.</div>
+                                <div class="review-role">Small Business Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-band" class="full-bleed">
+            <div class="cta-band-inner">
+                <div>
+                    <h2 class="reveal">Ready to bring your idea to life?</h2>
+                    <p class="reveal reveal-delay-1">
+                        Upload your file or describe what you need. We'll have a quote back to you within a few hours.
+                    </p>
+                </div>
+                <a href="#contact" class="btn btn-light reveal reveal-delay-2" style="padding: 16px 36px; font-size: 0.85rem;">
+                    Get a Free Quote
+                    <span class="material-icons" style="font-size: 1rem;">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="section-label reveal">Contact</div>
+                    <h2 class="reveal reveal-delay-1">Let's build<br>something together.</h2>
+                    <p class="reveal reveal-delay-2">
+                        Fill out the form and we'll get back to you within a few hours.
+                        For urgent requests, reach out directly.
+                    </p>
+                    <div class="contact-detail reveal reveal-delay-2">
+                        <div class="contact-detail-icon">
+                            <span class="material-icons" style="font-size: 1rem;">email</span>
+                        </div>
+                        <div>
+                            <div class="contact-detail-label">Email</div>
+                            <div class="contact-detail-text">hello@solidinklab.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-detail reveal reveal-delay-3">
+                        <div class="contact-detail-icon">
+                            <span class="material-icons" style="font-size: 1rem;">location_on</span>
+                        </div>
+                        <div>
+                            <div class="contact-detail-label">Location</div>
+                            <div class="contact-detail-text">Your City, State — Local pickup available</div>
+                        </div>
+                    </div>
+                    <div class="contact-detail reveal reveal-delay-4">
+                        <div class="contact-detail-icon">
+                            <span class="material-icons" style="font-size: 1rem;">schedule</span>
+                        </div>
+                        <div>
+                            <div class="contact-detail-label">Turnaround</div>
+                            <div class="contact-detail-text">Quote within hours · Print within 24–48hrs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form reveal reveal-delay-1">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">First Name</label>
+                            <input type="text" id="fname" placeholder="Jane">
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name</label>
+                            <input type="text" id="lname" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cemail">Email</label>
+                        <input type="email" id="cemail" placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service">
+                            <option value="">Select a service…</option>
+                            <option>Rapid Prototyping</option>
+                            <option>Small Batch Production</option>
+                            <option>Custom Design &amp; Modeling</option>
+                            <option>Post-Processing &amp; Finishing</option>
+                            <option>Functional Parts</option>
+                            <option>Custom Gifts &amp; Art</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" placeholder="Describe your project, materials preferred, quantity, deadline…"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="submitForm()" style="width: 100%; padding: 16px;">
+                        Send Message
+                        <span class="material-icons" style="font-size: 1rem;">send</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div>
+                        <div class="footer-brand-name">Solid Ink Lab</div>
+                        <p class="footer-brand-desc">
+                            Precision 3D printing for makers, engineers, artists, and businesses.
+                            Every layer crafted with care.
+                        </p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="#services">Prototyping</a></li>
+                            <li><a href="#services">Small Batch</a></li>
+                            <li><a href="#services">Custom Design</a></li>
+                            <li><a href="#services">Finishing</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="#about-strip">About Us</a></li>
+                            <li><a href="#materials">Materials</a></li>
+                            <li><a href="#reviews">Reviews</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Shop</h5>
+                        <ul>
+                            <li><a href="#shop">All Products</a></li>
+                            <li><a href="#shop">Home Decor</a></li>
+                            <li><a href="#shop">Functional</a></li>
+                            <li><a href="#shop">Gifts</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span class="footer-copy">© 2025 Solid Ink Lab. All rights reserved.</span>
+                    <span class="footer-copy">Replace placeholder content with your real info before launch.</span>
+                </div>
+            </div>
+        </footer>
+
+        <div id="toast"></div>
+        <button id="scroll-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top">
+            <span class="material-icons" style="font-size: 1.1rem;">keyboard_arrow_up</span>
+        </button>
+
+        <!-- Nav -->
+        <script>
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 40);
+                document.getElementById('scroll-top').classList.toggle('show', window.scrollY > 300);
+            });
+        </script>
+
+        <!-- Mobile Menu -->
+        <script>
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                const ham = document.getElementById('hamburger');
+                const isOpen = menu.classList.toggle('open');
+                ham.classList.toggle('open', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            }
+
+            function closeMobile() {
+                document.getElementById('mobile-menu').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        </script>
+
+        <!-- Scroll Reveal -->
+        <script>
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+        </script>
+
+        <!-- Count-Up -->
+        <script>
+            const countObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+
+                        const el = entry.target;
+                        const target = Number(el.dataset.target);
+                        const step = target / (1600 / 16);
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = Math.floor(current);
+                            }
+                        }, 16);
+
+                        countObserver.unobserve(el);
+                    });
+                },
+                { threshold: 0.5 }
+            );
+
+            document.querySelectorAll('.count-up').forEach((el) => countObserver.observe(el));
+        </script>
+
+        <!-- Toast & Cart -->
+        <script>
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                toast.textContent = msg;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            function addToCart(name) {
+                showToast('"' + name + '" added to cart');
+            }
+        </script>
+
+        <!-- Contact Form -->
+        <script>
+            function submitForm() {
+                const email = document.getElementById('cemail').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!email || !message) {
+                    showToast('Please fill in all required fields.');
+                    return;
+                }
+
+                showToast("Message sent! We'll be in touch soon.");
+            }
+        </script>
+
+    </body>
+</html>
